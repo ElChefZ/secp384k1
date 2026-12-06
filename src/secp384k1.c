@@ -571,7 +571,7 @@ static int secp384k1_ecdsa_sign_inner(const secp384k1_context* ctx, secp384k1_sc
             break;
         }
         is_nonce_valid = secp384k1_scalar_set_b48_seckey(&non, nonce48);
-        /* The nonce is still secret here, but it being invalid is less likely than 1:2^383. */
+        /* The nonce is still secret here, but the chance of it being invalid is about 1:2^191 (2^384 - n is a 193-bit number). */
         secp384k1_declassify(ctx, &is_nonce_valid, sizeof(is_nonce_valid));
         if (is_nonce_valid) {
             ret = secp384k1_ecdsa_sig_sign(&ctx->ecmult_gen_ctx, r, s, &sec, &msg, &non, recid);
