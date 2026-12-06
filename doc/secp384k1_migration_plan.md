@@ -67,7 +67,7 @@ Designing a 384-bit $j = 0$ curve compatible with `libsecp256k1`'s algorithms re
 
 To ensure zero degrees of freedom ("nothing up my sleeve"), `(p, b, G)` are defined as **the unique first output** of the following deterministic procedure:
 
-1. Iterate positive integers $c = 5, 17, 29, \dots$ ($c \equiv 5 \pmod{12}$, so $p = 2^{384} - c \equiv 7 \pmod{12}$).
+1. Iterate positive integers $c = 9, 21, 33, \dots$ ($c \equiv 9 \pmod{12}$, so $p = 2^{384} - c \equiv 7 \pmod{12}$).
 2. Test whether $p = 2^{384} - c$ is prime. If not, continue.
 3. Solve $4p = A^2 + 3B^2$ ($A, B > 0$) via Cornacchia's algorithm in $O(\log^2 p)$ steps.
 4. Enumerate the six sextic-twist Frobenius traces $t \in \{\pm A, \pm\frac{A + 3B}{2}, \pm\frac{A - 3B}{2}\}$, keeping the set $\mathcal{T}_{\text{valid}}$ of traces that satisfy **all** of:
