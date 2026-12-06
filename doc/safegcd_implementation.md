@@ -521,7 +521,7 @@ computation:
 
 A variant of divsteps with better worst-case performance can be used instead: starting *&delta;* at
 *1/2* instead of *1*. This reduces the worst case number of iterations to *885* for *384*-bit inputs
-(*15* batches of *N=62* in `modinv64`, or *30* batches of *N=30* giving *900* divsteps in `modinv32`,
+(*15* batches of *N=59* in `modinv64`, or *30* batches of *N=30* giving *900* divsteps in `modinv32`,
 compared to *590* for *256*-bit inputs, which can be shown using convex hull analysis). In this case, the substitution *&zeta;=-(&delta;+1/2)*
 is used instead to keep the variable integral. Incrementing *&delta;* by *1* still translates to
 decrementing *&zeta;* by *1*, but negating *&delta;* now corresponds to going from *&zeta;* to *-(&zeta;+1)*, or
